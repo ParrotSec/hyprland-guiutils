@@ -1,0 +1,47 @@
+Source: hyprland-guiutils
+Section: x11
+Maintainer: Parrot Dev Team <team@parrotsec.org>
+Uploaders: Lorenzo "Palinuro" Faletra <palinuro@parrotsec.org>
+Build-Depends:
+ debhelper-compat (= 13),
+ cmake,
+ pkgconf,
+ libhyprlang-dev (>= 0.6.0),
+ libhyprutils-dev (>= 0.10.2),
+ libhyprtoolkit-dev (>= 0.4.0),
+ libxkbcommon-dev,
+ libpixman-1-dev,
+ libdrm-dev,
+ libcairo2-dev,
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+Homepage: https://github.com/hyprwm/hyprland-guiutils
+Vcs-Browser: https://gitlab.com/parrotsec/packages/hyprland-guiutils
+Vcs-Git: https://gitlab.com/parrotsec/packages/hyprland-guiutils.git
+
+Package: hyprland-guiutils
+Priority: optional
+Architecture: any
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+Breaks:
+ hyprland-qtutils (<< 0.2.1-2~),
+Replaces:
+ hyprland-qtutils (<< 0.2.1-2~),
+Description: GUI utilities for Hyprland
+ Graphical helper tools (dialogs, update and donation screens)
+ used by Hyprland.
+ .
+ This package is the successor to hyprland-qtutils.
+
+Package: hyprland-qtutils
+Priority: optional
+Depends: hyprland-guiutils, ${misc:Depends}
+Architecture: all
+Section: oldlibs
+Description: transitional dummy package for hyprland-guiutils
+ This is a transitional package, replacing hyprland-qtutils with
+ hyprland-guiutils, which has superseded the former package.
+ .
+ It can safely be removed after an upgrade.

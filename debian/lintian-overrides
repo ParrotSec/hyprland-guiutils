@@ -1,0 +1,3 @@
+# The binaries shipped by this package are helper tools used internally by
+# Hyprland and are not intended for direct user invocation.
+hyprland-guiutils: no-manual-page
